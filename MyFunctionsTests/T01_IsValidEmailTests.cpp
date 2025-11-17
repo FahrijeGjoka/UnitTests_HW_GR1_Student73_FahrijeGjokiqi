@@ -1,23 +1,32 @@
 #include "pch.h"
 #include <gtest/gtest.h>
 #include "../MyFunctions/T01_IsValidEmail.h"
+using namespace std;
 
-TEST(EmailValidatorTest, ValidEmail) {
-    EXPECT_TRUE(IsValidEmail("user@example.com"));
-}
+namespace EmailTests
+{
+    TEST(IsValidEmail, ValidEmail)
+    {
+        EXPECT_TRUE(IsValidEmail("test@example.com"));
+    }
 
-TEST(EmailValidatorTest, MissingAtSymbol) {
-    EXPECT_FALSE(IsValidEmail("userexample.com"));
-}
+    TEST(IsValidEmail, MissingAt)
+    {
+        EXPECT_FALSE(IsValidEmail("testexample.com"));
+    }
 
-TEST(EmailValidatorTest, MissingBeforeAt) {
-    EXPECT_FALSE(IsValidEmail("@example.com"));
-}
+    TEST(IsValidEmail, NoPartBeforeAt)
+    {
+        EXPECT_FALSE(IsValidEmail("@example.com"));
+    }
 
-TEST(EmailValidatorTest, MissingDotAfterAt) {
-    EXPECT_FALSE(IsValidEmail("user@examplecom"));
-}
+    TEST(IsValidEmail, NoDotAfterAt)
+    {
+        EXPECT_FALSE(IsValidEmail("user@examplecom"));
+    }
 
-TEST(EmailValidatorTest, DomainTooShort) {
-    EXPECT_FALSE(IsValidEmail("u@a.c"));
+    TEST(IsValidEmail, ShortDomain)
+    {
+        EXPECT_FALSE(IsValidEmail("u@a.c"));
+    }
 }

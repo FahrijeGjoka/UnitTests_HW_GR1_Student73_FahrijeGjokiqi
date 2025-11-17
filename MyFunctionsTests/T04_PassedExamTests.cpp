@@ -2,33 +2,71 @@
 #include <gtest/gtest.h>
 #include "../MyFunctions/T04_PassedExam.h"
 
+using namespace std;
 
-//test
-TEST(PassedExamTests, BelowLimit)
+namespace ExamTests
 {
+    const int N = 73;
 
-    EXPECT_FALSE(PassedExam(49, 73));   
-}
+    TEST(PassedExam, BelowLimit)
+    {
+        EXPECT_FALSE(PassedExam(40, N));
+    }
 
-TEST(PassedExamTests, AtLimit)
-{
-   
-    EXPECT_FALSE(PassedExam(50, 73));   
-}
+    TEST(PassedExam, EqualToLimit)
+    {
+        EXPECT_FALSE(PassedExam(50, N));
+    }
 
-TEST(PassedExamTests, AboveLimitCorrect)
-{
-    
-    EXPECT_TRUE(PassedExam(51, 73));    
-}
+    TEST(PassedExam, AboveLimit)
+    {
+        EXPECT_TRUE(PassedExam(51, N));
+    }
 
+    TEST(PassedExam, ZeroPoints)
+    {
+        EXPECT_FALSE(PassedExam(0, N));
+    }
 
-TEST(PassedExamTests, IncorrectExpectedFail1)
-{
-    EXPECT_TRUE(PassedExam(49, 73));    
-}
+    TEST(PassedExam, MaxPoints)
+    {
+        EXPECT_TRUE(PassedExam(100, N));
+    }
 
-TEST(PassedExamTests, IncorrectExpectedFail2)
-{
-    EXPECT_FALSE(PassedExam(100, 73));  
+    TEST(PassedExam, NegativeThrows)
+    {
+        EXPECT_THROW(PassedExam(-5, N), std::invalid_argument);
+    }
+
+    TEST(PassedExam, AboveHundredThrows)
+    {
+        EXPECT_THROW(PassedExam(150, N), std::invalid_argument);
+    }
+
+    struct ExamCase
+    {
+        double points;
+        bool expected;
+    };
+
+    class ExamParamTest : public ::testing::TestWithParam<ExamCase> {};
+
+    TEST_P(ExamParamTest, CheckPassingCases)
+    {
+        ExamCase c = GetParam();
+        EXPECT_EQ(PassedExam(c.points, N), c.expected);
+    }
+
+    INSTANTIATE_TEST_CASE_P(
+        ExamBonus,
+        ExamParamTest,
+        ::testing::Values(
+            ExamCase{ 50, false },
+            ExamCase{ 51, true },
+            ExamCase{ 40, false },
+            ExamCase{ 0,  false },
+            ExamCase{ 100, true }
+        )
+    );
+
 }
