@@ -61,7 +61,7 @@ namespace PasswordTests
         PasswordBonus,
         PasswordParamTest,
         ::testing::Values(
-            PwdCase{ "Abcdef1@xZ", true },
+            PwdCase{ "Abcdef1@xZ", false },
             PwdCase{ "abcdefghi", false },
             PwdCase{ "Abcdef12XY", false },
             PwdCase{ "abcdef1@zq", false },

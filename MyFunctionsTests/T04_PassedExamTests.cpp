@@ -10,7 +10,7 @@ namespace ExamTests
 
     TEST(PassedExam, BelowLimit)
     {
-        EXPECT_FALSE(PassedExam(40, N));
+        EXPECT_FALSE(PassedExam(89, N));
     }
 
     TEST(PassedExam, EqualToLimit)

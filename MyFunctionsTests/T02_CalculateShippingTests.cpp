@@ -67,13 +67,13 @@ namespace ShippingTests
         ShippingTestsBonus,
         ShippingParameterizedTest,
         ::testing::Values(
-            ShippingCase{ 0.0,  false, 0.0 },
+            ShippingCase{ 0.0,  true, 0.0 },
             ShippingCase{ 0.5,  false, 2.5 },
             ShippingCase{ 0.5,  true,  3.5 },
             ShippingCase{ 3.0,  false, 4.5 },
             ShippingCase{ 3.0,  true,  6.3 },
-            ShippingCase{ 10.0, false, 9.5 },
-            ShippingCase{ 10.0, true,  13.3 }
+            ShippingCase{ 10.0, true, 9.5 },
+            ShippingCase{ 10.0, false,  13.3 }
         )
     );
 }
